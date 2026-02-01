@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Siddhi 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Dancing Script', cursive;
+}
+
+body{
+  background:#ffd6e8;
+}
+
+/* 🌸 Heart & Flower Border (CSS only) */
+.page{
+  min-height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+  border:18px solid transparent;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    repeating-linear-gradient(
+      45deg,
+      #ff5fa2 0 10px,
+      #ffb6c1 10px 20px,
+      #d78cff 20px 30px,
+      #ffcce6 30px 40px
+    ) border-box;
+}
+
+.page.active{
+  display:flex;
+}
+
+.scroll{
+  flex-direction:column;
+}
+
+h1,h2,p{
+  background:rgba(255,255,255,0.85);
+  padding:20px;
+  border-radius:20px;
+  margin-bottom:20px;
+  color:#5a0033;
+}
+
+button{
+  padding:14px 34px;
+  font-size:24px;
+  border:none;
+  border-radius:40px;
+  background:linear-gradient(45deg,#b4005a,#ff77b7);
+  color:white;
+  cursor:pointer;
+  margin:10px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+#noBtn{
+  position:absolute;
+}
+
+img.gif{
+  width:240px;
+  border-radius:20px;
+  margin:15px;
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<section id="p1" class="page active">
+  <div>
+    <h1>If you are Kaushik’s girlfriend 💜</h1>
+    <button onclick="go(2)">Click Here</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2" class="page">
+  <div>
+    <h1>Will you be my Valentine, Siddhi? 💖</h1>
+    <button onclick="go(3)">Yes 💜</button>
+    <button id="noBtn">No</button>
+  </div>
+</section>
+
+<!-- PAGE 3 (CELEBRATION) -->
+<section id="p3" class="page scroll">
+  <h1>YAYYYY 🥰💖</h1>
+
+  <img class="gif" src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif">
+  <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+
+  <p>I knew you’d say yes 💕</p>
+
+  <button onclick="go(4)">Next 💌</button>
+</section>
+
+<!-- PAGE 4 (LOVE LETTER) -->
+<section id="p4" class="page scroll">
+  <h1>My Love Letter to You 💖</h1>
+
+  <p>
+    Dear Siddhi,<br><br>
+    From the moment you came into my life, everything became brighter.
+    Your smile feels like home, your laughter is my favorite sound,
+    and your presence makes even ordinary days feel special.<br><br>
+
+    I don’t promise perfection, but I promise honesty, care,
+    endless support, and a heart that chooses you every single day.
+    You are my comfort, my happiness, and my forever Valentine.<br><br>
+
+    I love you more than words can ever explain.
+  </p>
+
+  <p>
+    With all my heart,<br>
+    <b>Kaushik</b> 💕
+  </p>
+
+  <button onclick="go(5)">One Last Thing 💘</button>
+</section>
+
+<!-- PAGE 5 (SHARE) -->
+<section id="p5" class="page scroll">
+  <h2>Now do this 😌💖</h2>
+
+  <p>
+    Send this to your boyfriend,<br>
+    say “I love you”,<br>
+    and go kiss him tomorrow 😘
+  </p>
+
+  <button onclick="share()">Share on WhatsApp</button>
+</section>
+
+<script>
+const music=document.getElementById("music");
+
+function go(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+  music.play();
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*80+"vw";
+  noBtn.style.top=Math.random()*80+"vh";
+});
+
+function share(){
+  const msg="I love you 💜";
+  window.open("https://wa.me/?text="+encodeURIComponent(msg+" "+location.href));
+}
+</script>
+
+</body>
+</html>
